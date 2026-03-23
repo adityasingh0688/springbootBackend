@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+<bean id="myBean" class="com.example.demo.GreetingService"> </bean>
+    <bean id="EmailService" class="com.example.LooseCoupling.EmailNotificationService"> </bean>
+    <bean id="SMSService" class="com.example.LooseCoupling.SMSNotificationService"> </bean>
+
+    <bean id="UserEmail" class="com.example.LooseCoupling.UserService">
+<!--        <property name="notificationService" ref="EmailService" />-->
+<!--         we can also use constructor injection instead of setter injection-->
+         <constructor-arg ref="EmailService" />
+    </bean>
+    <bean id="UserSMS" class="com.example.LooseCoupling.UserService">
+<!--        comment setter injection-->
+        <property name="notificationService" ref="SMSService" />
+    </bean>
+
+</beans>
